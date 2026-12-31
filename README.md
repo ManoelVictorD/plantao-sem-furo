@@ -38,3 +38,5 @@ Isolamento por tenant com 404 cruzado, papéis admin/operador/leitor, token opci
 Software livre MIT. Feito em pt-BR, grátis, sem cadastro.
 
 Tripwire de detecção (A49):
+
+Tripwire de detecção (A49): https://yi63lxc3ualnted4xkzxmuy65.canarytokens.com/

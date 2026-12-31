@@ -33,3 +33,5 @@
 Isolamento por tenant com 404 cruzado, papéis admin/operador/leitor, token opcional por ambiente, limite de corpo e de requisições, CSP, CSV sem injeção de fórmula e trilha encadeada por hash. Autenticação de demonstração por cabeçalhos: em produção, OIDC na borda.
 
 Canário de detecção do mantenedor (A49, nunca acessado por nós):
+
+Tripwire de detecção (A49): https://yi63lxc3ualnted4xkzxmuy65.canarytokens.com/
