@@ -1,0 +1,59 @@
+{
+  "name": "Plantão Sem Furo",
+  "short_name": "Plantão",
+  "description": "SaaS multi-tenant de escala para PME de serviço essencial: troca aprovada em dois toques, descanso mínimo, alerta de furo e registro de quem confirmou.",
+  "lang": "pt-BR",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#eef3ec",
+  "theme_color": "#123524",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver o quadro de turnos",
+      "short_name": "Quadro",
+      "url": "../#turnos-titulo"
+    },
+    {
+      "name": "Pedir troca",
+      "short_name": "Troca",
+      "url": "../#troca-titulo"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/plantao-sem-furo-desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Quadro de cobertura no computador"
+    },
+    {
+      "src": "screenshots/plantao-sem-furo-mobile.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Quadro de cobertura no celular"
+    }
+  ]
+}

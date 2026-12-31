@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantão Sem Furo: escala de feriado com troca aprovada</title>
+<meta name="description" content="SaaS multi-tenant de escala para PME de serviço essencial: troca aprovada em dois toques, descanso mínimo, alerta de furo por função e horário e registro de quem confirmou.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#123524">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plantão Sem Furo: escala de feriado com troca aprovada">
+<meta property="og:description" content="Troca combinada em mensagem não vale. Aqui a troca só muda o turno com os dois toques, descanso mínimo conferido e furo alertado.">
+<meta property="og:url" content="https://manoelvictord.github.io/plantao-sem-furo/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Plantão Sem Furo","url":"https://manoelvictord.github.io/plantao-sem-furo/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Escala de feriado com troca aprovada em dois toques, descanso mínimo e alerta de furo.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-inner">
+    <p class="coord">Quadro de plantão · Natal e Réveillon · dezembro de 2026</p>
+    <h1>Plantão <span>sem furo</span></h1>
+    <p class="subtitulo">A escala do feriado fura quando a troca é combinada em mensagem, sem registro e sem cobertura. Aqui a troca só muda o turno com <strong>dois toques</strong>: quem recebe confirma e a gestão aprova, com descanso mínimo de 11 horas conferido.</p>
+    <p class="aviso-lei" role="note"><strong>Demonstração com nomes fictícios.</strong> Confira a convenção coletiva do seu setor antes de fechar o plantão.</p>
+  </div>
+</header>
+<main id="conteudo" class="grade">
+  <aside class="bussola" aria-labelledby="resumo-titulo">
+    <h2 id="resumo-titulo">Cobertura do feriado</h2>
+    <div id="resumo" class="resumo"></div>
+    <section class="fonte" aria-labelledby="fonte-titulo">
+      <h3 id="fonte-titulo">Fonte, data e limite</h3>
+      <p id="fonte-texto">Carregando a fonte da dor e o limite da ferramenta.</p>
+    </section>
+    <section aria-labelledby="alerta-titulo">
+      <h3 id="alerta-titulo">Alertas de furo</h3>
+      <div id="alertas-furo" aria-live="polite"><p class="alerta">Conferindo a cobertura dos turnos.</p></div>
+    </section>
+  </aside>
+  <div class="mapa">
+    <section aria-labelledby="turnos-titulo" class="painel">
+      <h2 id="turnos-titulo">Quadro de turnos</h2>
+      <div class="tabela-rolagem">
+      <table>
+        <thead><tr><th>Turno</th><th>Função</th><th>Data</th><th>Horário</th><th>Responsável</th><th>Mínimo</th></tr></thead>
+        <tbody id="turnos-corpo"></tbody>
+      </table>
+      </div>
+      <p id="erro" class="erro" role="alert" hidden></p>
+      <div class="acoes">
+        <button type="button" id="exportar-csv">Exportar escala para a parede (CSV)</button>
+        <button type="button" id="exportar-json">Exportar JSON</button>
+      </div>
+    </section>
+    <section aria-labelledby="novo-titulo" class="painel">
+      <h2 id="novo-titulo">Novo turno</h2>
+      <form id="form-turno">
+        <div class="duas-colunas">
+          <label>Título <input id="turno-titulo" required maxlength="90" placeholder="Ex.: Recepção manhã de Natal"></label>
+          <label>Função <select id="turno-funcao"></select></label>
+          <label>Data <input id="turno-data" type="date" required value="2026-12-31"></label>
+          <label>Responsável <input id="turno-responsavel" maxlength="80" placeholder="Nome de quem confirmou"></label>
+          <label>Início <input id="turno-inicio" type="time" required value="07:00"></label>
+          <label>Fim <input id="turno-fim" type="time" required value="19:00"></label>
+          <label>Mínimo da função <input id="turno-minimo" type="number" min="1" max="20" value="1"></label>
+        </div>
+        <button type="submit">Adicionar turno</button>
+      </form>
+    </section>
+    <section aria-labelledby="troca-titulo" class="painel">
+      <h2 id="troca-titulo">Pedir troca</h2>
+      <form id="form-troca">
+        <div class="duas-colunas">
+          <label>Turno <select id="troca-turno"></select></label>
+          <label>Quem recebe <input id="troca-para" required maxlength="80" placeholder="Nome de quem assume"></label>
+        </div>
+        <button type="submit">Pedir troca</button>
+      </form>
+      <h3>Trocas</h3>
+      <ul id="trocas"></ul>
+    </section>
+    <section aria-labelledby="trilha-titulo" class="painel">
+      <h2 id="trilha-titulo">Registro de quem confirmou</h2>
+      <ul id="trilha"></ul>
+    </section>
+  </div>
+</main>
+<footer class="rodape">
+  <p>Plantão Sem Furo: troca só com dois toques, descanso conferido e furo alertado antes do feriado.</p>
+</footer>
+<noscript><p class="erro">O Plantão Sem Furo precisa de JavaScript para montar o quadro de turnos.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
