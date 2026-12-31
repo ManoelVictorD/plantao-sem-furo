@@ -67,28 +67,38 @@ try {
     if (!resposta || resposta.status() !== 200) {
       falhas.push(`${nome}: HTTP ${resposta ? resposta.status() : "sem resposta"}`);
     }
-    // Estados da interface (A95): carregando presente no HTML inicial,
-    // vazio de tarefas e de trilha visiveis, erro de formulario com
-    // recuperacao (mensagem nomeada, sem perder o que foi digitado).
+    // Estados da interface (A95): vazio de trocas e de trilha
+    // visiveis, erro de formulario com recuperacao e fluxo real de
+    // adicionar turno refletindo na tabela.
     const estados = await pagina.evaluate(() => ({
-      carregando: Boolean(document.getElementById("carregando-coberturas")),
-      vazio: !document.getElementById("vazio-tarefas").hidden,
+      vazioTrocas: document.getElementById("trocas").textContent.includes("Nenhuma troca pedida"),
+      vazioTrilha: document.getElementById("trilha").textContent.includes("Nenhum registro ainda"),
+      linhas: document.querySelectorAll("#turnos-corpo tr").length,
     }));
-    if (!estados.carregando) falhas.push(`${nome}: estado carregando ausente`);
-    if (!estados.vazio) falhas.push(`${nome}: estado vazio ausente`);
+    if (!estados.vazioTrocas) falhas.push(`${nome}: estado vazio de trocas ausente`);
+    if (!estados.vazioTrilha) falhas.push(`${nome}: estado vazio da trilha ausente`);
     await pagina.evaluate(() => {
-      document.getElementById("tarefa-título").value = "ab";
-      document.getElementById("form-tarefa")
+      document.getElementById("turno-titulo").value = "";
+      document.getElementById("form-turno")
         .dispatchEvent(new Event("submit", { cancelable: true }));
     });
     const erro = await pagina.evaluate(() =>
-      document.getElementById("estado-tarefa").textContent);
-    if (!/inválida|invalida/i.test(erro)) {
+      document.getElementById("erro").textContent);
+    if (!/Confira/i.test(erro)) {
       falhas.push(`${nome}: estado de erro sem mensagem de recuperacao`);
     }
-    // Fluxo principal: derivar coberturas para exercitar estados e tabela.
-    await pagina.click("#form-perfil button[type=submit]");
+    await pagina.evaluate(() => {
+      document.getElementById("turno-titulo").value = "Recepção manhã de Natal";
+      document.getElementById("turno-responsavel").value = "Equipe A";
+      document.getElementById("form-turno")
+        .dispatchEvent(new Event("submit", { cancelable: true }));
+    });
     await pagina.waitForTimeout(150);
+    const linhasDepois = await pagina.evaluate(() =>
+      document.querySelectorAll("#turnos-corpo tr").length);
+    if (linhasDepois !== estados.linhas + 1) {
+      falhas.push(`${nome}: turno adicionado nao refletiu na tabela`);
+    }
     // Rolagem ate o fim, como espectador.
     await pagina.evaluate(async () => {
       const passo = Math.max(200, Math.floor(window.innerHeight / 2));
