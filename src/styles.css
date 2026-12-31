@@ -50,6 +50,7 @@ input,select{font:inherit;padding:.65rem .8rem;border:2px solid var(--tinta-suav
   border-radius:2px;background:var(--branco);color:var(--tinta);min-height:44px;width:100%}
 input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--musgo);flex:none}
 :focus-visible{outline:3px solid var(--cobre);outline-offset:2px}
+button{font:inherit;font-weight:700;min-height:44px;padding:.6rem 1.1rem;border:2px solid var(--vinho);background:var(--branco);color:var(--vinho);border-radius:2px;cursor:pointer}
 .botao{font:inherit;font-weight:700;min-height:44px;padding:.6rem 1.1rem;border:2px solid var(--vinho);
   background:var(--branco);color:var(--vinho);border-radius:2px;cursor:pointer}
 .botao:hover{background:#e8c9a8}
