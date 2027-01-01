@@ -165,6 +165,7 @@ function iniciar() {
     seletorFuncao.append(opcao);
   }
   desenhar();
+  for (const caixa of document.querySelectorAll("[data-reserva]")) caixa.removeAttribute("data-reserva");
   $("form-turno").addEventListener("submit", (ev) => {
     ev.preventDefault();
     try {

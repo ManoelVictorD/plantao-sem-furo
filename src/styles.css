@@ -150,3 +150,30 @@ th{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spaci
   .pular { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
   ::selection { background: Highlight; color: HighlightText; }
 }
+
+/* CLS 2027-01-01: resumo, fonte, alertas, tabela, trocas e trilha
+   nascem vazios/carregando e o JS preenche, deslocando o mapa.
+   data-reserva guarda a altura final ate a 1a renderizacao. */
+#resumo[data-reserva]{min-height:21.5rem}
+#fonte-texto[data-reserva]{min-height:17.2rem}
+#alertas-furo[data-reserva]{min-height:13.2rem}
+.tabela-rolagem[data-reserva]{min-height:25.6rem}
+#trocas[data-reserva],#trilha[data-reserva]{min-height:1.6rem}
+@media (max-width:1100px){#trocas[data-reserva],#trilha[data-reserva]{min-height:3.2rem}}
+@media (max-width:900px){
+  #resumo[data-reserva]{min-height:15.8rem}
+  #fonte-texto[data-reserva]{min-height:7.2rem}
+  #alertas-furo[data-reserva]{min-height:10rem}
+  #trocas[data-reserva],#trilha[data-reserva]{min-height:1.6rem}
+}
+@media (max-width:560px){
+  #resumo[data-reserva]{min-height:21.5rem}
+  #fonte-texto[data-reserva]{min-height:15.7rem}
+  #alertas-furo[data-reserva]{min-height:13.2rem}
+  #trocas[data-reserva],#trilha[data-reserva]{min-height:4.7rem}
+}
+@media (max-width:340px){
+  #fonte-texto[data-reserva]{min-height:20rem}
+  #alertas-furo[data-reserva]{min-height:16.2rem}
+  #trocas[data-reserva]{min-height:6.2rem}
+}

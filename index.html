@@ -33,20 +33,20 @@
 <main id="conteudo" class="grade">
   <aside class="bussola" aria-labelledby="resumo-titulo">
     <h2 id="resumo-titulo">Cobertura do feriado</h2>
-    <div id="resumo" class="resumo"></div>
+    <div id="resumo" class="resumo" data-reserva></div>
     <section class="fonte" aria-labelledby="fonte-titulo">
       <h3 id="fonte-titulo">Fonte, data e limite</h3>
-      <p id="fonte-texto" class="carregando" role="status" aria-busy="true">Carregando a fonte da dor e o limite da ferramenta.</p>
+      <p id="fonte-texto" class="carregando" role="status" aria-busy="true" data-reserva>Carregando a fonte da dor e o limite da ferramenta.</p>
     </section>
     <section aria-labelledby="alerta-titulo">
       <h3 id="alerta-titulo">Alertas de furo</h3>
-      <div id="alertas-furo" aria-live="polite"><p class="alerta carregando" role="status" aria-busy="true">Carregando a conferencia de cobertura dos turnos.</p></div>
+      <div id="alertas-furo" aria-live="polite" data-reserva><p class="alerta carregando" role="status" aria-busy="true">Carregando a conferencia de cobertura dos turnos.</p></div>
     </section>
   </aside>
   <div class="mapa">
     <section aria-labelledby="turnos-titulo" class="painel">
       <h2 id="turnos-titulo">Quadro de turnos</h2>
-      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela de turnos com rolagem horizontal">
+      <div class="tabela-rolagem" data-reserva tabindex="0" role="region" aria-label="Tabela de turnos com rolagem horizontal">
       <table>
         <thead><tr><th>Turno</th><th>Função</th><th>Data</th><th>Horário</th><th>Responsável</th><th>Mínimo</th></tr></thead>
         <tbody id="turnos-corpo"></tbody>
@@ -83,11 +83,11 @@
         <button type="submit">Pedir troca</button>
       </form>
       <h3>Trocas</h3>
-      <ul id="trocas"></ul>
+      <ul id="trocas" data-reserva></ul>
     </section>
     <section aria-labelledby="trilha-titulo" class="painel">
       <h2 id="trilha-titulo">Registro de quem confirmou</h2>
-      <ul id="trilha"></ul>
+      <ul id="trilha" data-reserva></ul>
     </section>
   </div>
 </main>
