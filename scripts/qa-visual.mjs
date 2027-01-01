@@ -74,7 +74,12 @@ try {
       vazioTrocas: document.getElementById("trocas").textContent.includes("Nenhuma troca pedida"),
       vazioTrilha: document.getElementById("trilha").textContent.includes("Nenhum registro ainda"),
       linhas: document.querySelectorAll("#turnos-corpo tr").length,
+      carregandoEncerrado: !document.querySelector(".carregando"),
+      fontePreenchida: document.getElementById("fonte-texto").textContent.length > 40,
     }));
+    if (!estados.carregandoEncerrado || !estados.fontePreenchida) {
+      falhas.push(`${nome}: estado carregando nao encerrou apos desenhar o quadro`);
+    }
     if (!estados.vazioTrocas) falhas.push(`${nome}: estado vazio de trocas ausente`);
     if (!estados.vazioTrilha) falhas.push(`${nome}: estado vazio da trilha ausente`);
     await pagina.evaluate(() => {

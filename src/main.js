@@ -52,6 +52,8 @@ function renderResumo() {
     cartao.append(el("h3", titulo), el("strong", valor), el("small", nota));
     caixa.append(cartao);
   }
+  $("fonte-texto").classList.remove("carregando");
+  $("fonte-texto").removeAttribute("aria-busy");
   $("fonte-texto").textContent =
     `${FONTE.dor}. Fontes: ${FONTE.fontes}. Registrado em ${formatarData(FONTE.registradoEm)}, ` +
     `válido para revisão até ${formatarData(FONTE.validadeAte)}. ${FONTE.aviso}`;
